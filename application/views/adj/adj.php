@@ -120,8 +120,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
                   <td><?= tglmysql($datdet['tgl']); ?></td>
                   <td class="line-12"><a href='<?= base_url() . 'pb/viewdetailpb/' . $datdet['id'] ?>' data-bs-toggle='offcanvas' data-bs-target='#canvasdet' data-title='View Detail' title='View Detail'> <?= $datdet['nomor_dok'] ?></a><br><?= $nomorbce ?></td>
                   <td><?= $jmlrec; ?></td>
-                  <td style="line-height: 14px;"><?= substr(datauser($datdet['user_ok'], 'name'), 0, 35) . "<br><span class='text-teal' style='font-size: 10px;'>" . tglmysql2($datdet['tgl_ok']) . "</span>" ?></td>
-                  <td style="line-height: 14px;"><?= $usersetuju . "<br><span class='text-teal' style='font-size: 10px;'>" . $tglsetuju . "</span>" ?></td>
+                  <td style="line-height: 14px;" class="line-11"><?= substr(datauser($datdet['user_ok'], 'name'), 0, 35) . "<br><span class='text-teal' style='font-size: 10px;'>" . tglmysql2($datdet['tgl_ok']) . "</span>" ?></td>
+                  <td style="line-height: 14px;" class="line-11"><?= $usersetuju . "<br><span class='text-teal' style='font-size: 10px;'>" . $tglsetuju . "</span>" ?></td>
                   <td class="font-kecil line-11"><?= $tunggukonfirmasi . $tungguoke . $cancel ?><br><span class="text-indigo"><?= $datdet['ketadj'] ?></span></td>
                   <td class="text-right">
                     <?php

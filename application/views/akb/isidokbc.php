@@ -947,7 +947,7 @@
                                         <?php $xdetbom = $detbom['kgs'] == 0 ? 1 : $detbom['kgs']; ?>
                                         <td class="text-right"><?= rupiah($hargaperkilo / $xdetbom, 2) ?></td>
                                         <td class="text-right"><?= rupiah($hargaperkilo, 2) ?></td>
-                                        <td class="text-center">
+                                        <td class="text-center text-nowrap">
                                             <a href="<?= base_url() . 'akb/editbombc/' . $detbom['id']; ?>" class="btn btn-sm btn-success <?= $hilang2 ?>" style="padding: 0px 2px !important;" data-bs-toggle="modal" data-bs-target="#modal-large" data-title="Edit Data">EDIT</a>
                                             <a href="#" data-href="<?= base_url() . 'akb/hapusbombc/' . $detbom['id'].'/'.$datheader['id']; ?>" class="btn btn-sm btn-danger <?= $hilang2.' '.$hilangbcmakloon ?>" style="padding: 0px 2px !important;" data-message="Akan menghapus data ini" data-bs-toggle="modal" data-bs-target="#modal-danger" data-title="Edit Data">HAPUS</a>
                                         </td>
