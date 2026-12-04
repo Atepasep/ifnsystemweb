@@ -174,6 +174,7 @@ class inv_model extends CI_Model
         $th = date('Y', strtotime($tglawal));
         $ada = in_array($dept,daftardeptsubkon());
         $arrbarangexcludejenis = $this->session->userdata('currdept') == 'GS' ? "'XX'" : "'4170','5691','6019','39991','40394','40395','40396'";
+        $arrkategorigs = "'9272','7470','3265','7471','7460','6909','7032'";
 
         // Query untuk CekSaldobarang
         $this->db->select("0 as kodeinv,stokdept.po,stokdept.item,stokdept.dis,stokdept.id_barang,stokdept.dln as xdln,barang.id_kategori,stokdept.insno,stokdept.nobontr,barang.kode,stokdept.id as idu");
@@ -233,8 +234,9 @@ class inv_model extends CI_Model
                 $this->db->where('stokdept.stok',$this->session->userdata('idstok'));
             }
         }
-        // $this->db->where('stokdept.po','KI-6391');
-        // $this->db->where('stokdept.nobale','58');
+        if($ifndln!='all'){
+            $this->db->where("IF(TRIM(stokdept.po)!='',tb_po.dln,barang.dln) = ",$ifndln);
+        }
         $this->db->group_by('po,item,dis,id_barang,insno,nobontr,stokdept.nobale,xnomor_bc,stok,exnet');
         $query1 = $this->db->get_compiled_select();
 
@@ -317,7 +319,11 @@ class inv_model extends CI_Model
             }
         }
         // $this->db->where('tb_detail.po','KI-6391');
+        if($ifndln!='all'){
+            $this->db->where("IF(TRIM(tb_detail.po)!='',tb_po.dln,barang.dln) = ",$ifndln);
+        }
         $this->db->where('tb_header.no_inv',0);
+        $this->db->where('tb_detail.tidak_hitung',0);
         $this->db->group_by('po,item,dis,id_barang,insno,nobontr,nobale,xnomor_bc,stok,exnet');
         $query2 = $this->db->get_compiled_select();
 
@@ -387,7 +393,11 @@ class inv_model extends CI_Model
             }
         }
         // $this->db->where('tb_detailgen.po','KI-6391');
+        if($ifndln!='all'){
+            $this->db->where("IF(TRIM(tb_detailgen.po)!='',tb_po.dln,barang.dln) = ",$ifndln);
+        }
         $this->db->where('tb_header.no_inv',0);
+        $this->db->where('tb_detailgen.tidak_hitung',0);
         $this->db->group_by('po,item,dis,id_barang,insno,nobontr,nobale,xnomor_bc,stok,exnet');
         $query3 = $this->db->get_compiled_select();
 
@@ -454,7 +464,11 @@ class inv_model extends CI_Model
                 $this->db->where('tb_detail.stok',$this->session->userdata('idstok'));
             }
         }
+        if($ifndln!='all'){
+            $this->db->where("IF(TRIM(tb_detail.po)!='',tb_po.dln,barang.dln) = ",$ifndln);
+        }
         $this->db->where('tb_header.no_inv',0);
+        $this->db->where('tb_detail.tidak_hitung',0);
         $this->db->group_by('po,item,dis,id_barang,insno,nobontr,nobale,xnomor_bc,stok,exnet');
         $query4 = $this->db->get_compiled_select();
 
@@ -588,6 +602,9 @@ class inv_model extends CI_Model
                 $this->db->where('stokopname_detail_urai.stok',$this->session->userdata('idstok'));
             }
         }
+        if($ifndln!='all'){
+            $this->db->where("IF(TRIM(stokopname_detail_urai.po)!='',tb_po.dln,barang.dln) = ",$ifndln);
+        }
         $this->db->group_by('po,item,dis,id_barang,insno,nobontr,nobale,xnomor_bc,stok,exnet');
         $query6 = $this->db->get_compiled_select();
 
@@ -610,8 +627,11 @@ class inv_model extends CI_Model
         if($this->session->userdata('currdept') == 'GF' && $exdo != 'all'){
             $kolom .= " AND exdo = '".$exdo."' ";
         }
-        if($ifndln!='all'){
-            $kolom .= " AND sdln = ".$ifndln;
+        // if($ifndln!='all'){
+        //     $kolom .= " AND sdln = ".$ifndln;
+        // }
+        if($this->session->userdata('currdept') == 'GS'){
+            $kolom .= " where barang.id_kategori in (".$arrkategorigs.")";
         }
         $kolom .= " group by po,item,dis,id_barang,insno,nobontr,nobale,nomor_bc,stok,exnet ";
         $kolom .= " order by po,item,dis,nobale,id_barang,insno,nobontr,nomor_bc,stok,exnet) r2";
@@ -964,6 +984,7 @@ class inv_model extends CI_Model
         $this->db->where('tb_detail.stok',$array['stok']);
         $this->db->where('tb_detail.exnet',$array['exnet']);
         $this->db->where('tb_header.no_inv',0);
+        $this->db->where('tb_detail.tidak_hitung',0);
         if($dept=='GF' || $dept=='GW'){
             $this->db->where('trim(tb_detail.nobale)',trim($array['nobale']));
         }else{
@@ -1014,6 +1035,7 @@ class inv_model extends CI_Model
         $this->db->where('tb_header.kode_dok','T');
         $this->db->where('tb_header.data_ok',1);
         $this->db->where('tb_header.no_inv',0);
+        $this->db->where('tb_detailgen.tidak_hitung',0);
         $this->db->where('trim(tb_detailgen.po)',trim($array['po']));
         $this->db->where('trim(tb_detailgen.item)',trim($array['item']));
         $this->db->where('trim(tb_detailgen.dis)',$array['dis']);
