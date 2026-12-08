@@ -95,7 +95,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                                         $jmlkgsrek += $rekap['jmlkgs'];
                                         $jmlkgsverif += $rekap['jmlverifkgs'];
                                         $jmlkgsrilis += $rekap['jmlriliskgs'];
-                                        $persenselesai = $rekap['jmlselesai']/$rekap['jmlinput'];
+                                        $persenselesai = $rekap['jmlselesai']/($rekap['jmlinput']==0 ? 1 : $rekap['jmlinput']);
                                         $warna = $persenselesai < 0.5 ? 'text-pink' : ($persenselesai < 0.75 ? 'text-orange' : 'text-primary'); 
                                         $persenkap = $this->opnamemodel->getpersenkap($rekap['dept_id']);
                                     ?>
@@ -121,7 +121,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                                             <?php $poy = ($rekap['jmlrilis']/$inputx)==0 ? '' : (($rekap['jmlrilis']/$inputx) <= 0.35 ? 'bg-red-lt' : (($rekap['jmlrilis']/$inputx) <= 0.75 ? 'bg-yellow-lt' : 'bg-green-lt'));  ?>
                                             <td class="text-right font-kecil <?= $pox ?>"><span class="text-black"><?= rupiah(($rekap['jmlverif']/$inputx)*100,2) ?></span></td>
                                             <td class="text-right font-kecil line-11 bg-green-lt"><span class="text-primary"><?= rupiah(($rekap['jmlrilis']/$inputy)*100,2).' / <span class="font-bold text-black">'.rupiah($persenkap,2).'</span>' ?></span></td>
-                                            <?php $selesai = ($rekap['jmlrilisz']==$rekap['jmlselesai']) ? '<br><span class="badge bg-primary text-white font-10">SELESAI</span>' : ''; ?>
+                                            <?php $selesai = ($rekap['jmlrilisz']==$rekap['jmlselesai'] && $rekap['jmlrilisz'] > 0 ) ? '<br><span class="badge bg-primary text-white font-10">SELESAI</span>' : ''; ?>
                                             <?php $poa = ($rekap['jmlrilisz']!=$rekap['jmlselesai']) ? 'bg-red-lt' : '';  ?>
                                             <td class="text-right font-kecil line-11 <?= $poa ?>"><span class="text-black"><?= $rekap['jmlrilisz'].' / '.$rekap['jmlselesai'] ?></span><?= $selesai ?></td>
                                         </tr>

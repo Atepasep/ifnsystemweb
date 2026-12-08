@@ -1545,3 +1545,21 @@ function getpengembalianbc($id,$field = 'kgs'){
     }
     return $datahasil;
 }
+function getdatainstnet($machnet){
+    $CI = &get_instance();
+    $hasilw = $CI->ponetmodel->getinstr($machnet);
+    return $hasilw;
+}
+function getdatatgldalamtahun(int $year): array {
+    $start = new DateTime("$year-01-01");
+    $end = new DateTime(($year + 1) . "-01-01");
+    $interval = new DateInterval('P1D'); 
+
+    $period = new DatePeriod($start, $interval, $end);
+    
+    $dates = [];
+    foreach ($period as $date) {
+        $dates[] = $date->format('Y-m-d');
+    }
+    return $dates;
+}
