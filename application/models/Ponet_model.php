@@ -317,6 +317,10 @@ class Ponet_model extends CI_Model
             $this->db->where('downtime_spekmesin.mach_no',$msno);
         }
         $this->db->where('left(downtime_spekmesin.mach_id,2)','NT');
+        $this->db->where('downtime_spekmesin.idle',0);
+        $this->db->not_like('downtime_spekmesin.mach_name','tate');
+        $this->db->order_by('downtime_spekmesin.mach_no');
+        // $this->db->where('downtime_spekmesin.mach_no <',130);   
         return $this->db->get();
     }
     public function getlab($id){
@@ -615,13 +619,16 @@ class Ponet_model extends CI_Model
         return json_encode($callback); // Convert array $callback ke json
     }
     public function getinstr($msno=0){
-        $this->db->select('tb_netinstr.*,tb_po.stat_po');
+        $this->db->select('tb_netinstr.*,IFNULL(tb_po.stat_po,0) as statpo,IFNULL(tb_po.id_buyer,"") as idbuyer,IFNULL(customer.country,"") as negara');
         $this->db->join('tb_po','tb_po.ind_po = concat(tb_netinstr.po,tb_netinstr.item,tb_netinstr.dis)','left');
+        $this->db->join('customer','customer.id = tb_po.id_buyer','left');
         if($msno!=0){
             $this->db->where('tb_netinstr.machno',$msno);
         }
-        $this->db->where('year(dateplan)',$this->session->userdata('thgrap'));
+        $this->db->where('year(dateplan)',$this->session->userdata('thmachplan'));
+        $this->db->where('tb_netinstr.noprd',0);
         $this->db->order_by('dateplan');
+        // $this->db->limit(10);
         return $this->db->get('tb_netinstr');
     }
     public function uploaddok(){

@@ -170,7 +170,7 @@ class Ponet extends CI_Controller
         $header['header'] = 'other';
         $data['datamesin'] = $this->ponetmodel->datamesinplan();
         $data['maxrek'] = $this->ponetmodel->getmaxminmesin();
-        $data['master'] = $this->ponetmodel->getinstr();
+        // $data['master'] = $this->ponetmodel->getinstr();
         $footer['data'] = $this->helpermodel->getdatafooter()->row_array();
         $footer['fungsi'] = 'netplangrap';
         $this->load->view('layouts/header', $header);
@@ -605,6 +605,11 @@ class Ponet extends CI_Controller
     public function changeyeargrap(){
         $th = $_POST['th'];
         $this->session->set_userdata('thgrap',$th);
+        echo 1;
+    }
+    public function changeyeargrapmach(){
+        $th = $_POST['th'];
+        $this->session->set_userdata('thmachplan',$th);
         echo 1;
     }
 }

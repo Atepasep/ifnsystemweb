@@ -550,3 +550,28 @@ $("#btnapplygrap").click(function(){
 		},
 	});
 })
+$("#texttahungrapmach").on("keypress", function (e) {
+	if (e.keyCode == 13) {
+		$("#btnapplygrap").click();
+	}
+});
+$("#btnapplygrapmach").click(function(){
+	$.ajax({
+		type: "POST",
+		url: base_url + "ponet/changeyeargrapnach",
+		data: {
+			th: $("#texttahungrapmach").val(),
+		},
+		beforeSend: function(){
+			$("#btnapplygrapmach").html('Loading..');
+		},
+		success: function (data) {
+			// window.location.href = base_url+'ponet/view/'+data;
+			window.location.reload();
+		},
+		error: function (xhr, ajaxOptions, thrownError) {
+			console.log(xhr.status);
+			console.log(thrownError);
+		},
+	});
+})
