@@ -552,18 +552,25 @@ $("#btnapplygrap").click(function(){
 })
 $("#texttahungrapmach").on("keypress", function (e) {
 	if (e.keyCode == 13) {
-		$("#btnapplygrap").click();
+		$("#btnapplygrapmach").click();
 	}
 });
 $("#btnapplygrapmach").click(function(){
+	if($("#texttahungrapmach").val()==''){
+		pesan('Isi dahulu tahun Instruksi','info');
+		return false;
+	}
 	$.ajax({
 		type: "POST",
-		url: base_url + "ponet/changeyeargrapnach",
+		url: base_url + "ponet/changeyeargrapmach",
 		data: {
 			th: $("#texttahungrapmach").val(),
+			pt: $("#machpitch").val(),
+			nom: $("#machnumber").val(),
 		},
 		beforeSend: function(){
 			$("#btnapplygrapmach").html('Loading..');
+			$(".loader-div-data").removeClass('hilang');
 		},
 		success: function (data) {
 			// window.location.href = base_url+'ponet/view/'+data;

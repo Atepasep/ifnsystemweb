@@ -25,13 +25,48 @@
                                 <span class="badge mr-1" style="background-color: #00FF00;"></span> Domestic PO, 
                                 <span class="badge mr-1" style="background-color: #555555;"></span> Domestic Hikiai<br>
                             </div>
-                            <div class="col-6 mb-1"></div>
+                            <div class="col-6 mb-1">
+                                <div class="row mb-1">
+                                    <div class="col-5"></div>
+                                    <div class="col-3">
+                                        <select name="machpitch" id="machpitch" class="form-select font-kecil my-1">
+                                        <option value="">All Pitch</option>
+                                        <option value="2.0" <?php if($this->session->userdata('pitchmachplan')=='2.0'){ echo "selected"; } ?> >Pitch 2.0</option>
+                                        <option value="2.5" <?php if($this->session->userdata('pitchmachplan')=='2.5'){ echo "selected"; } ?> >Pitch 2.5</option>
+                                        <option value="3.0" <?php if($this->session->userdata('pitchmachplan')=='3.0'){ echo "selected"; } ?> >Pitch 3.0</option>
+                                        <option value="3.5" <?php if($this->session->userdata('pitchmachplan')=='3.5'){ echo "selected"; } ?> >Pitch 3.5</option>
+                                        <option value="4.0" <?php if($this->session->userdata('pitchmachplan')=='4.0'){ echo "selected"; } ?> >Pitch 4.0</option>
+                                        <option value="4.5" <?php if($this->session->userdata('pitchmachplan')=='4.5'){ echo "selected"; } ?> >Pitch 4.5</option>
+                                        <option value="5.0" <?php if($this->session->userdata('pitchmachplan')=='5.0'){ echo "selected"; } ?> >Pitch 5.0</option>
+                                        <option value="5.5" <?php if($this->session->userdata('pitchmachplan')=='5.5'){ echo "selected"; } ?> >Pitch 5.5</option>
+                                        <option value="6.0" <?php if($this->session->userdata('pitchmachplan')=='6.0'){ echo "selected"; } ?> >Pitch 6.0</option>
+                                        <option value="6.5" <?php if($this->session->userdata('pitchmachplan')=='6.5'){ echo "selected"; } ?> >Pitch 6.5</option>
+                                        <option value="7.0" <?php if($this->session->userdata('pitchmachplan')=='7.0'){ echo "selected"; } ?> >Pitch 7.0</option>
+                                        <option value="12.0" <?php if($this->session->userdata('pitchmachplan')=='12.0'){ echo "selected"; } ?> >Pitch 12.0</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-4">
+                                        <select name="machnumber" id="machnumber" class="form-select font-kecil my-1">
+                                        <option value="">All Machine</option>
+                                        <?php foreach($mesinnetting->result_array() as $mesin): ?>
+                                            <option value="<?= $mesin['mach_no'] ?>" <?php if($this->session->userdata('nomormachplan')==$mesin['mach_no']){ echo "selected"; } ?> ><?= $mesin['mach_no'] ?></option>
+                                        <?php endforeach; ?>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="col-2 font-kecil mb-1">
                                 <div class="ms-auto">
                                     <div class="mb-1 font-kecil">
                                         <!-- <label class="form-label">Input group</label> -->
                                         <div class="input-group my-1 font-kecil">
-                                            <input type="text" class="form-control font-kecil font-bold" id="texttahungrapmach" placeholder="Tahun" value="<?= $this->session->userdata('thmachplan') ?>">
+                                            <select name="texttahungrapmach" id="texttahungrapmach" class="form-select form-control font-kecil font-bold">
+                                                <option value="">--Pilih Tahun--</option>
+                                                <?php $awtahun = date('Y'); ?>
+                                                <?php for($ixt=-10;$ixt<=3;$ixt++){ $thune = $awtahun+$ixt; ?>
+                                                    <option class="text-green" value="<?= $thune ?>" <?php if($thune==$this->session->userdata('thmachplan')){ echo "selected"; } ?>><?= $thune ?></option>
+                                                <?php } ?>
+                                            </select>
                                             <button class="btn btn-success font-kecil" id="btnapplygrapmach" type="button">Apply !</button>
                                         </div>
                                     </div>
@@ -43,7 +78,21 @@
                     <div class="col-12 mt-2 oveflow-auto">
                         <!-- <h3 class="mb-1">List Instruksi</h3>
                         <hr class="m-0"> -->
-                        <div class="overflow-auto">
+                        <div class="overflow-auto" style="min-height: 250px;">
+                            <div class="loader-div-data hilang" id="load-div">
+                                <!-- <div class="loader"></div> -->
+                                <div class="container container-slim py-4 mt-5">
+                                    <div class="text-center">
+                                        <div class="mb-1">
+                                            <a href="." class="navbar-brand navbar-brand-autodark"><img src="<?= base_url() . 'assets/image/logosystem3.png'; ?>" height="45" alt=""></a>
+                                        </div>
+                                        <div class="text-black mb-2">Preparing data, Please wait..</div>
+                                        <div class="progress progress-sm">
+                                        <div class="progress-bar progress-bar-indeterminate"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <table id="tabelnya" class="table order-column table-hover table-bordered mt-2">
                                 <thead class="sticky-top">
                                     <tr class="sticky-top text-left">
@@ -108,6 +157,7 @@
                                                             if(!in_array($tgl,$skiptgl)){
                                                                 if($tgl!=$instr['dateplan']){
                                                                     $date = new DateTimeImmutable($tgl);
+                                                                    if($date->format('Y')!=$this->session->userdata('thmachplan')) { continue; }
                                                                     $dayNumber = (int) $date->format('d');
                                                                     $monthNumber = (int) $date->format('m');
                                                                     $ln = $dayNumber < 11 ? 1 : ($dayNumber < 21 ? 2 : 3);
@@ -130,6 +180,7 @@
                                                     foreach($dattgl as $tgl){
                                                         if(in_array($tgl,$skiptgl)){ continue; }
                                                         $date = new DateTimeImmutable($tgl);
+                                                        if($date->format('Y')!=$this->session->userdata('thmachplan')) { continue; }
                                                         $dayNumber = (int) $date->format('d');
                                                         $monthNumber = (int) $date->format('m');
                                                         $ln = $dayNumber < 11 ? 1 : ($dayNumber < 21 ? 2 : 3);
@@ -185,7 +236,7 @@
                                                                     <?php if($celi['mode']==1){ ?>
                                                                         <div class="text-center" style="width:14.4% !important;<?= $warna ?>">.</div>
                                                                     <?php }else{ ?>
-                                                                        <div class="bg-gray text-center text-black" style="width:14.4% !important;" >.</div>
+                                                                        <div class="bg-gray text-center" style="width:14.4% !important; color: #828282" >.</div>
                                                                     <?php } ?>
                                                                 <?php endforeach; ?>
                                                             </div>
@@ -201,7 +252,7 @@
                                        <?php endforeach; ?>
                                     <?php else: ?>
                                         <tr>
-                                            <td colspan="54" class="text-center">Fetching Data</td>
+                                            <td colspan="54" class="text-center">Data tidak ada, Klik <span class="text-green">Apply !</span></td>
                                         </tr>
                                     <?php endif; ?>
                                 </tbody>

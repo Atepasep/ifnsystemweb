@@ -540,6 +540,16 @@
 .widd {
   width: 100px;
 }
+.loader-div-data {
+    position: absolute;
+    inset: 0;                                  /* Covers top, right, bottom, left: 0 */
+    background: rgba(255, 255, 255, 0.75);     /* Semi-transparent backdrop */
+    /* display: none;                        */
+    /* display: flex; */
+    /* align-items: center; */
+    /* justify-content: center; */
+    z-index: 100;
+}
 /*
 .kolomproduksi .card #kolomkondisi {
   z-index: 999;

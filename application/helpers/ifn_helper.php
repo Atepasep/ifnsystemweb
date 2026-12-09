@@ -1551,7 +1551,8 @@ function getdatainstnet($machnet){
     return $hasilw;
 }
 function getdatatgldalamtahun(int $year): array {
-    $start = new DateTime("$year-01-01");
+    $yrr = $year-1;
+    $start = new DateTime("$yrr-12-01");
     $end = new DateTime(($year + 1) . "-01-01");
     $interval = new DateInterval('P1D'); 
 
