@@ -941,7 +941,8 @@ $("#caridataentry").click(function(){
 		},
 		success: function (data) {
 			// $("#bobko").val(data);
-			window.location.reload();
+			// window.location.reload();
+			window.location.href = base_url+'opname/entristok/0/'+$("#pages").val();
 		},
 		error: function (xhr, ajaxOptions, thrownError) {
 			console.log(xhr.status);

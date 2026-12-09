@@ -19,6 +19,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
     </div>
 </div>
 <div class="page-body mt-0">
+    <input type="text" id="pages" value="<?= $this->uri->segment(4); ?>" class="hilang">
     <div class="container-xl">
         <div class="card">
             <div class="card-body p-2">

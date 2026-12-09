@@ -191,6 +191,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                             <th class="text-center">Qty</th>
                             <th class="text-center">Kgs</th>
                             <th>Ket</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="table-tbody" id="body-table" style="font-size: 13px !important;">
@@ -223,6 +224,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                                 <td class="font-kecil text-center"><?= $exnet ?></td> 
                                 <td class="font-kecil text-right"><?= rupiah($dt['pcs'],0) ?></td> 
                                 <td class="font-kecil text-right"><?= rupiah($dt['kgs'],2) ?></td> 
+                                <td class="font-kecil text-primary"><?= $dt['ket'] ?></td> 
                                 <td class="font-kecil text-center" style="white-space: nowrap;">
                                     <a href="<?= base_url().'opname/editrekapopname/'.$dt['id'] ?>" class="btn btn-sm btn-success <?php if($dt['user_selesai']!=0 && $this->session->userdata('rolestokopname')!=99){echo "disabled"; } ?>" data-bs-toggle="modal" data-bs-target="#modal-large" data-title="Edit Data Stok Opname" style="padding:0 3px !important">Edit</a>
                                     <a href="#" data-href="<?= base_url().'opname/hapusrekapopname/'.$dt['id'] ?>" class="btn btn-sm btn-danger <?php if($dt['user_selesai']!=0){echo "disabled"; } ?>" data-bs-toggle="modal" data-bs-target="#modal-danger" data-message="Akan menghapus data '+spec+' ('+sku.trim()+')" style="padding:0 3px !important">Hapus</a>
@@ -231,7 +233,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                         <?php endforeach; ?>
                         <?php else: ?>
                             <tr>
-                                <td colspan="12" class="text-center">Cari data Barang / PO</td>
+                                <td colspan="13" class="text-center">Cari data Barang / PO</td>
                             </tr>
                         <?php endif; ?>
                     </tbody>
