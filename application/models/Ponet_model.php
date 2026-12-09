@@ -319,8 +319,28 @@ class Ponet_model extends CI_Model
         $this->db->where('left(downtime_spekmesin.mach_id,2)','NT');
         $this->db->where('downtime_spekmesin.idle',0);
         $this->db->not_like('downtime_spekmesin.mach_name','tate');
-        $this->db->order_by('downtime_spekmesin.mach_no');
-        // $this->db->where('downtime_spekmesin.mach_no <',130);   
+        if($this->session->userdata('thmachplan')==''){
+            $this->db->where('downtime_spekmesin.mach_no',0);   
+        }
+        if($this->session->userdata('pitchmachplan')!=''){
+            $this->db->like('downtime_spekmesin.mach_name',$this->session->userdata('pitchmachplan'));   
+        }
+        if($this->session->userdata('nomormachplan')!=''){
+            $this->db->where('downtime_spekmesin.mach_no',$this->session->userdata('nomormachplan'));   
+        }
+            $this->db->order_by('downtime_spekmesin.mach_no');
+        return $this->db->get();
+    }
+    public function datamesinnetting($msno=0){
+        $this->db->select('downtime_spekmesin.*,tb_mesin.*');
+        $this->db->from('downtime_spekmesin');
+        $this->db->join('tb_mesin','tb_mesin.mach_id = downtime_spekmesin.mach_id','left');
+        if($msno!=0){
+            $this->db->where('downtime_spekmesin.mach_no',$msno);
+        }
+        $this->db->where('left(downtime_spekmesin.mach_id,2)','NT');
+        $this->db->where('downtime_spekmesin.idle',0);
+        $this->db->not_like('downtime_spekmesin.mach_name','tate');
         return $this->db->get();
     }
     public function getlab($id){
@@ -625,7 +645,13 @@ class Ponet_model extends CI_Model
         if($msno!=0){
             $this->db->where('tb_netinstr.machno',$msno);
         }
+        $this->db->group_start();
         $this->db->where('year(dateplan)',$this->session->userdata('thmachplan'));
+        $this->db->or_group_start();
+        $this->db->where('year(dateplan)',(int) $this->session->userdata('thmachplan')-1);
+        $this->db->where('month(dateplan)',12);
+        $this->db->group_end();
+        $this->db->group_end();
         $this->db->where('tb_netinstr.noprd',0);
         $this->db->order_by('dateplan');
         // $this->db->limit(10);

@@ -164,18 +164,26 @@ class Ponet extends CI_Controller
         }
     }
     public function machplan(){
-        if($this->session->userdata('thmachplan')==''){
-            $this->session->set_userdata('thmachplan',date('Y'));
-        }
+        // if($this->session->userdata('thmachplan')==''){
+        //     $this->session->set_userdata('thmachplan',date('Y'));
+        // }
         $header['header'] = 'other';
         $data['datamesin'] = $this->ponetmodel->datamesinplan();
-        $data['maxrek'] = $this->ponetmodel->getmaxminmesin();
+        $data['mesinnetting'] = $this->ponetmodel->datamesinnetting();
+        // $data['maxrek'] = $this->ponetmodel->getmaxminmesin();
         // $data['master'] = $this->ponetmodel->getinstr();
         $footer['data'] = $this->helpermodel->getdatafooter()->row_array();
         $footer['fungsi'] = 'netplangrap';
         $this->load->view('layouts/header', $header);
         $this->load->view('ponet/machplangrap',$data);
         $this->load->view('layouts/footer',$footer);
+    }
+    public function machplanclear(){
+        $this->session->unset_userdata('thmachplan');
+        $this->session->unset_userdata('pitchmachplan');
+        $this->session->unset_userdata('nomormachplan');
+        $url = base_url().'ponet/machplan';
+        redirect($url);
     }
     public function getdatainstruksi(){
         $arrayu = [];
@@ -609,7 +617,11 @@ class Ponet extends CI_Controller
     }
     public function changeyeargrapmach(){
         $th = $_POST['th'];
+        $pt = $_POST['pt'];
+        $nom = $_POST['nom'];
         $this->session->set_userdata('thmachplan',$th);
+        $this->session->set_userdata('pitchmachplan',$pt);
+        $this->session->set_userdata('nomormachplan',$nom);
         echo 1;
     }
 }
