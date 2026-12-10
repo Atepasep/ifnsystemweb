@@ -21,9 +21,9 @@
                                 <span class="badge mr-1" style="background-color: #FF0000;"></span> Japan PO, 
                                 <span class="badge mr-1" style="background-color: #008080;"></span> Japan Hikiai<br>
                                 <span class="badge mr-1" style="background-color: #0000FF;"></span> Export PO, 
-                                <span class="badge mr-1" style="background-color: #ef00eb;"></span> Export Hikiai<br>
+                                <span class="badge mr-1" style="background-color: #fa50f7;"></span> Export Hikiai<br>
                                 <span class="badge mr-1" style="background-color: #00FF00;"></span> Domestic PO, 
-                                <span class="badge mr-1" style="background-color: #555555;"></span> Domestic Hikiai<br>
+                                <span class="badge mr-1" style="background-color: #FFFF00;"></span> Domestic Hikiai<br>
                             </div>
                             <div class="col-6 mb-1">
                                 <div class="row mb-1">
@@ -96,9 +96,9 @@
                             <table id="tabelnya" class="table order-column table-hover table-bordered mt-2">
                                 <thead class="sticky-top">
                                     <tr class="sticky-top text-left">
-                                        <th class="text-center text-nowrap">#</th>
+                                        <!-- <th class="text-center text-nowrap">#</th> -->
                                         <th class="text-center text-nowrap line-11">Mach<br>No</th>
-                                        <th class="text-center text-nowrap">Spek</th>
+                                        <!-- <th class="text-center text-nowrap">Spek</th> -->
                                         <!-- <th class="text-center text-nowrap">Stat PP</th>
                                         <th class="text-center text-nowrap">Stat NT</th> -->
                                         <th class="text-center" colspan="3" id="tbheadjan"><?= $this->session->userdata('thmachplan') ?>-01</th>
@@ -113,7 +113,7 @@
                                         <th class="text-center" colspan="3" id="tbheadokt"><?= $this->session->userdata('thmachplan') ?>-10</th>
                                         <th class="text-center" colspan="3" id="tbheadnop"><?= $this->session->userdata('thmachplan') ?>-11</th>
                                         <th class="text-center" colspan="3" id="tbheaddes"><?= $this->session->userdata('thmachplan') ?>-12</th>
-                                        <!-- <th class="text-center text-nowrap">#</th> -->
+                                        <th class="text-center text-nowrap">END</th>
                                     </tr>
                                 </thead>
                                 <tbody class="table-tbody" id="body-table" style="font-size: 13px !important;">
@@ -121,10 +121,8 @@
                                         <?php $no=1; foreach($datamesin->result_array() as $mesin): ?>
                                             <?php $wrngrap = 'background-color: #2bb43f;'; ?>
                                             <?php $wrnfont = 'color: #2bb43f !important;'; ?>
-                                            <tr class="font-kecil">
-                                                <td class="text-center text-secondary"><?= $no++; ?></td>
-                                                <td class="text-center font-bold"><?= $mesin['mach_no'] ?></td>
-                                                <td class="text-nowrap"><?= str_replace('(ARROZA)','',$mesin['mach_name']) ?></td>
+                                            <tr class="font-kecil" title="<?= $mesin['mach_no'].' : '.str_replace('(ARROZA)','',$mesin['mach_name']) ?>">
+                                                <td class="text-center font-bold line-11 text-nowrap" title="<?= str_replace('(ARROZA)','',$mesin['mach_name']) ?>"><?= $mesin['mach_no'] ?></td>
                                                 <?php $getinstr = getdatainstnet($mesin['mach_no']); ?>
                                                 <?php $arrkondisi= []; $skiptgl=[];  $dattgl = getdatatgldalamtahun($this->session->userdata('thmachplan')); ?>
                                                 <?php foreach($getinstr->result_array() as $instr){
@@ -216,14 +214,14 @@
                                                                             if($celi['stat']==1){
                                                                                 $warna = 'background-color: #00FF00; color: #00FF00;';
                                                                             }else{
-                                                                                $warna = 'background-color: #555555; color: #555555;';
+                                                                                $warna = 'background-color: #FFFF00; color: #FFFF00;';
                                                                             }
                                                                             break;
                                                                         case 3:
                                                                             if($celi['stat']==1){
                                                                                 $warna = 'background-color: #0000FF; color: #0000FF;';
                                                                             }else{
-                                                                                $warna = 'background-color: #ef00eb; color: #ef00eb;';
+                                                                                $warna = 'background-color: #fa50f7; color: #fa50f7;';
                                                                             }
                                                                             break;
                                                                         
@@ -247,7 +245,7 @@
                                                         </td>
                                                     <?php } ?>
                                                 <?php } ?>
-                                                <!-- <td class="text-center font-bold" style="font-size: 12px; padding: 0;"> > </td> -->
+                                                <td class="text-center text-nowrap font-10"><?= date('d M y',strtotime($instr['tglmax'])) ?></td>
                                             </tr>
                                        <?php endforeach; ?>
                                     <?php else: ?>

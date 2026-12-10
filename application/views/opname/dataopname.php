@@ -224,7 +224,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                                 <td class="font-kecil text-center"><?= $exnet ?></td> 
                                 <td class="font-kecil text-right"><?= rupiah($dt['pcs'],0) ?></td> 
                                 <td class="font-kecil text-right"><?= rupiah($dt['kgs'],2) ?></td> 
-                                <td class="font-kecil text-primary"><?= $dt['ket'] ?></td> 
+                                <td class="font-kecil text-primary line-11"><?= $dt['ket'].'<br><span class="text-red">'.$dt['kodebob'].'</span>' ?></td> 
                                 <td class="font-kecil text-center" style="white-space: nowrap;">
                                     <a href="<?= base_url().'opname/editrekapopname/'.$dt['id'] ?>" class="btn btn-sm btn-success <?php if($dt['user_selesai']!=0 && $this->session->userdata('rolestokopname')!=99){echo "disabled"; } ?>" data-bs-toggle="modal" data-bs-target="#modal-large" data-title="Edit Data Stok Opname" style="padding:0 3px !important">Edit</a>
                                     <a href="#" data-href="<?= base_url().'opname/hapusrekapopname/'.$dt['id'] ?>" class="btn btn-sm btn-danger <?php if($dt['user_selesai']!=0){echo "disabled"; } ?>" data-bs-toggle="modal" data-bs-target="#modal-danger" data-message="Akan menghapus data '+spec+' ('+sku.trim()+')" style="padding:0 3px !important">Hapus</a>
