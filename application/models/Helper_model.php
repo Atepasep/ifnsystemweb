@@ -1295,7 +1295,7 @@ class Helper_model extends CI_Model
         $this->db->from('tb_detail');
         $this->db->join('tb_header', 'tb_header.id = tb_detail.id_akb', 'left');
         $this->db->where('tb_header.exnomor_bc', $nomorbc);
-        $this->db->where('tb_header.send_ceisa = 1 and trim(tb_header.exnomor_bc) != "" ');
+        $this->db->where('tb_header.send_ceisa = 1 and trim(tb_header.exnomor_bc) != "" and tb_header.no_inv = 0 ');
         return $this->db->get();
     }
     public function jmlkgs261($id,$jnsbc=''){
@@ -1426,7 +1426,7 @@ class Helper_model extends CI_Model
             $this->db->select('id');
             $this->db->where('exnomor_bc',$header['nomor_bc']);
             $this->db->where('jns_bc',$jnsbc);
-            $this->db->where('tb_header.send_ceisa = 1 and trim(tb_header.exnomor_bc) != "" ');
+            $this->db->where('tb_header.send_ceisa = 1 and trim(tb_header.exnomor_bc) != "" and tb_header.no_inv = 0 ');
             // $this->db->where('no_inv',0);
             $data = $this->db->get('tb_header');
 

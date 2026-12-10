@@ -640,6 +640,8 @@ class Ponet_model extends CI_Model
     }
     public function getinstr($msno=0){
         $this->db->select('tb_netinstr.*,IFNULL(tb_po.stat_po,0) as statpo,IFNULL(tb_po.id_buyer,"") as idbuyer,IFNULL(customer.country,"") as negara');
+        // $this->db->select('(SELECT max(dateplan) FROM tb_netinstr k WHERE k.machno = '.$msno.') AS tglmax');
+        $this->db->select('(SELECT MAX(DATE_ADD(dateplan,INTERVAL k.day+k.dayoff DAY)) FROM tb_netinstr k WHERE k.machno = '.$msno.') AS tglmax');
         $this->db->join('tb_po','tb_po.ind_po = concat(tb_netinstr.po,tb_netinstr.item,tb_netinstr.dis)','left');
         $this->db->join('customer','customer.id = tb_po.id_buyer','left');
         if($msno!=0){
