@@ -571,6 +571,9 @@ $("#btnapplygrapmach").click(function(){
 		beforeSend: function(){
 			$("#btnapplygrapmach").html('Loading..');
 			$(".loader-div-data").removeClass('hilang');
+			if($("#machpitch").val()==''){
+				$("#pesan-loading").html('Preparing data<br>Need couple minute, Please wait..');
+			}
 		},
 		success: function (data) {
 			// window.location.href = base_url+'ponet/view/'+data;
