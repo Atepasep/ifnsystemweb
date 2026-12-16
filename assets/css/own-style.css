@@ -550,6 +550,20 @@
     /* justify-content: center; */
     z-index: 100;
 }
+.blink-smooth {
+  animation: blinker 1.2s linear infinite;
+}
+
+/* Option B: Instant on/off blink */
+.blink-instant {
+  animation: blinker 1s step-start infinite;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
 /*
 .kolomproduksi .card #kolomkondisi {
   z-index: 999;

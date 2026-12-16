@@ -157,11 +157,6 @@ defined('BASEPATH') or exit('No direct script access allowed');
                       $kondisi_idr = $pengali * $detail['nilai_pab'];
                   }
 
-                  // $kondisi_idr = ($detail['jns_bc'] == 25 || $detail['jns_bc'] == 41)
-                  //   ? $detail['nilai_serah']
-                  //   : $pengali * $detail['nilai_pab'];
-
-
                   $nilai = ($detail['jns_bc'] == 25 || $detail['jns_bc'] == 41)
                     ? $detail['nilai_serah']
                     : $detail['nilai_pab'];
@@ -174,6 +169,11 @@ defined('BASEPATH') or exit('No direct script access allowed');
                     : (($detail['mtuang'] == 3)
                       ? ($nilai * $kurs_yen) / $kurs_usd
                       : ($nilai / $kurs_usd)));
+
+                  if($detail['jns_bc']==261 && $detail['nilai_serah']==0){
+                    $kondisi_idr = 0;
+                    $xpengali = 0;
+                  }
 
                   $aneh = ($detail['tgl_sp'] > $detail['tgl_bc']) ? 'text-red' : '';
                   $jadinilai = $detail['jns_bc']==25 ? $kondisi_idr/$kurs_usd : $xpengali;

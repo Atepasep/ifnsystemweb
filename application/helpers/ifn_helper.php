@@ -1197,10 +1197,10 @@ function getbcasal($exbc, $data)
     $get = $CI->helpermodel->getdetailbcasal($exbc, $data);
     return $get;
 }
-function getjumlahbcmasuk($nobc)
+function getjumlahbcmasuk($nobc,$dept='')
 {
     $CI = &get_instance();
-    $get = $CI->helpermodel->getjumlahbcmasuk($nobc);
+    $get = $CI->helpermodel->getjumlahbcmasuk($nobc,$dept);
     return $get;
 }
 function jumlahhari($date1, $date2)

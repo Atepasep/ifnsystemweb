@@ -2,7 +2,7 @@
 <div class="page-header d-print-none m-2">
     <div class="container-xl d-flex justify-content-between">
         <h2 class="page-title p-2">
-            NET MACH PLANNING
+            NETTING PLANNING MACHINE
         </h2>
         <div class="col-md-6 d-flex pr-0">
             <a href="<?= base_url().'ponet' ?>" class="btn btn-primary btn-sm ms-auto"><i class="fa fa-arrow-left"></i><span class="ml-1">Kembali</span></a>
@@ -86,7 +86,7 @@
                                         <div class="mb-1">
                                             <a href="." class="navbar-brand navbar-brand-autodark"><img src="<?= base_url() . 'assets/image/logosystem3.png'; ?>" height="45" alt=""></a>
                                         </div>
-                                        <div class="text-black mb-2">Preparing data, Please wait..</div>
+                                        <div class="text-black mb-2 line-11" id="pesan-loading">Preparing data, Please wait..</div>
                                         <div class="progress progress-sm">
                                         <div class="progress-bar progress-bar-indeterminate"></div>
                                         </div>

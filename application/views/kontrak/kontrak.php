@@ -124,8 +124,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
                       foreach ($data->result_array() as $datdet) {
 
                         $jumlahbcmasuk = 0;
-                        if (getjumlahbcmasuk($datdet['nomor_bc'])->num_rows() > 0) {
-                          $jbcmasuk = getjumlahbcmasuk($datdet['nomor_bc'])->row_array();
+                        if (getjumlahbcmasuk($datdet['nomor_bc'],$datdet['dept_id'])->num_rows() > 0) {
+                          $jbcmasuk = getjumlahbcmasuk($datdet['nomor_bc'],$datdet['dept_id'])->row_array();
                           $jumlahbcmasuk = $jbcmasuk['tot_kgs'];
                         }
 
@@ -198,8 +198,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
                     $totalbcmasuk = 0;
                     foreach ($data->result_array() as $datdet) {
                       $jumlahbcmasuk = 0;
-                      if (getjumlahbcmasuk($datdet['nomor_bc'])->num_rows() > 0) {
-                        $jbcmasuk = getjumlahbcmasuk($datdet['nomor_bc'])->row_array();
+                      if (getjumlahbcmasuk($datdet['nomor_bc'],$datdet['dept_id'])->num_rows() > 0) {
+                        $jbcmasuk = getjumlahbcmasuk($datdet['nomor_bc'],$datdet['dept_id'])->row_array();
                         $jumlahbcmasuk = $jbcmasuk['tot_kgs'];
                       }
                       $totalbcmasuk += $jumlahbcmasuk;
@@ -283,16 +283,18 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
                   $selisih_hari = $tgl_sekarang->diff($tgl_akhir)->days;
 
-                  if ($tgl_akhir <= $tgl_sekarang || $selisih_hari <= 10) {
-                    $class_tgl_akhir = 'text-yellow fw-bold';
-                  } elseif ($tgl_akhir <= $tgl_sekarang || $selisih_hari <= 20) {
+                  if ($tgl_akhir < $tgl_sekarang){
+                    $class_tgl_akhir = 'text-red fw-bold blink-smooth';
+                  } elseif ($selisih_hari <= 10 && $datdet['tutup']==0) {
                     $class_tgl_akhir = 'text-pink fw-bold';
+                  } elseif ($selisih_hari <= 20 && $datdet['tutup']==0) {
+                    $class_tgl_akhir = 'text-orange fw-bold';
                   }
                 }
 
                 $jumlahbcmasuk = 0;
-                if (getjumlahbcmasuk($datdet['nomor_bc'])->num_rows() > 0) {
-                  $jbcmasuk = getjumlahbcmasuk($datdet['nomor_bc'])->row_array();
+                if (getjumlahbcmasuk($datdet['nomor_bc'],$datdet['dept_id'])->num_rows() > 0) {
+                  $jbcmasuk = getjumlahbcmasuk($datdet['nomor_bc'],$datdet['dept_id'])->row_array();
                   $jumlahbcmasuk = $jbcmasuk['tot_kgs'];
                 }
                 $bold = ($datdet['kgs'] < $datdet['total_kgs']) ? 'font-bold' : '';

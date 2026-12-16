@@ -43,9 +43,15 @@ class Kontrak_model extends CI_Model
 
 
         if ($kode['status'] == 1) {
+            $this->db->group_start();
             $this->db->where("tb_kontrak.tgl_akhir >= '" . date('Y-m-d') . "'");
+            $this->db->or_where("tb_kontrak.tutup",0);
+            $this->db->group_end();
         } else if ($kode['status'] == 2) {
+            $this->db->group_start();
             $this->db->where("tb_kontrak.tgl_akhir < '" . date('Y-m-d') . "'");
+            $this->db->or_where("tb_kontrak.tutup",1);
+            $this->db->group_end();
         }
 
         if (!empty($kode['thkontrak'])) {
@@ -55,8 +61,6 @@ class Kontrak_model extends CI_Model
         if (isset($kode['datkecuali'])) {
             $datkont = $this->db->query("SELECT id_kontrak FROM tb_header WHERE id_kontrak IS NOT NULL")->result_array();
         }
-
-
 
         $this->db->group_by('tb_kontrak.id');
         $this->db->order_by('tb_kontrak.nomor DESC,tb_kontrak.tgl_akhir');
@@ -460,6 +464,7 @@ class Kontrak_model extends CI_Model
         $this->db->join('tb_header', 'tb_header.id = tb_detail.id_akb', 'left');
         $this->db->join('barang', 'barang.id = tb_detail.id_barang', 'left');
         $this->db->where('tb_header.exnomor_bc', $header['nomor_bc']);
+        $this->db->where('tb_header.dept_id', $header['dept_tuju']);
         // $this->db->where('tb_header.no_inv', 0);
         $this->db->where('tb_header.send_ceisa', 1);
 

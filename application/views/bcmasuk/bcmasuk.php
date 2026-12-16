@@ -155,8 +155,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
                       ? ($detail['jmldet']) * $kurs_usd
                       : ($detail['mtuang'] == 3
                         ? ($detail['jmldet']) * $kurs_yen
-                        : ($detail['jmldet']));
-                    $xpengali = $detail['mtuang'] == 2 ? $detail['jmldet'] : ($detail['mtuang'] == 3 ? (($detail['jmldet']) * $kurs_yen) / $kurs_usd : ($detail['jmldet']) / $kurs_usd);
+                        : ($detail['nilai_pab']+$detail['nilai_additional']));
+                    $xpengali = $detail['mtuang'] == 2 ? $detail['jmldet'] : ($detail['mtuang'] == 3 ? (($detail['jmldet']) * $kurs_yen) / $kurs_usd : ($detail['nilai_pab']+$detail['nilai_additional']) / $kurs_usd);
                   }
 
                   $usd = $detail['kurs_usd'] == 0 ? 1 : $detail['kurs_usd'];
