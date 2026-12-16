@@ -326,6 +326,10 @@ class Bckeluar extends CI_Controller
                 }
             }
 
+            if(trim($cus)=='SUPPLIER' && $data['jns_bc']=='261'){
+                $cus = datasupplier($data['id_rekanan'],'nama_supplier');
+            }
+
             $kurs_data = getkurssekarang($data['tgl_aju'])->row();
             // $kurs_usd = (empty($data['kurs_usd']) || $data['kurs_usd'] == 0)
             //     ? (($kurs_data && isset($kurs_data->usd)) ? $kurs_data->usd : 0)
@@ -341,6 +345,13 @@ class Bckeluar extends CI_Controller
             $kurs_usd = $kurs_usd==0 ? 1 : $kurs_usd;
             $kurs_yen = $kurs_yen==0 ? 1 : $kurs_yen;
 
+            if(!empty($data['kurs_usd']) || $data['kurs_usd'] != 0){
+                $kurs_usd = $data['kurs_usd'];
+            }
+            if(!empty($data['kurs_yen']) || $data['kurs_yen'] != 0){
+                $kurs_yen = $data['kurs_yen'];
+            }
+            
             if ($data['mtuang'] == 1) {
                 $harga_idr = $data['harga'];
                 $harga_usd = $data['harga'] / $kurs_usd;
@@ -396,10 +407,12 @@ class Bckeluar extends CI_Controller
                 $sheet->setCellValue('O' . $numrow, round($data['cifusd'], 2));
                 $sheet->setCellValue('P' . $numrow, round($data['cifusd']*$kurs_usd, 2));
             }else if($data['jns_bc']==30){
-                $sheet->setCellValue('O' . $numrow, round($data['harga'], 2));
+                $sheet->setCellValue('O' . $numrow, round($subtotal_usd, 2));
             }else if($data['jns_bc']==261){
                 $sheet->setCellValue('O' . $numrow, round($subtotal_usd, 2));
-            // $sheet->setCellValue('O' . $numrow, round($data['harga'], 2));
+                // $sheet->setCellValue('O' . $numrow, round($data['harga'], 2));
+            }else IF($data['jns_bc']==41 && $data['dept_tuju']!='DL'){
+                $sheet->setCellValue('O' . $numrow, round($subtotal_usd, 2));
             }
 
             $ceknomor_bc = $data['nomor_bc'];
