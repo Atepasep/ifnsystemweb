@@ -297,6 +297,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                   $jbcmasuk = getjumlahbcmasuk($datdet['nomor_bc'],$datdet['dept_id'])->row_array();
                   $jumlahbcmasuk = $jbcmasuk['tot_kgs'];
                 }
+                $jumlahbcmasuk = getpengembalianbc($datdet['id']);
                 $bold = ($datdet['kgs'] < $datdet['total_kgs']) ? 'font-bold' : '';
                 $warnahuruf = ($datdet['kgs'] < $datdet['total_kgs']) ? 'text-pink' : 'text-primary';
                 $saldo = $datdet['total_kgs'] - $jumlahbcmasuk;

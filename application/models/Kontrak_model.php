@@ -234,7 +234,7 @@ class Kontrak_model extends CI_Model
 
     public function getdata($id)
     {
-        $this->db->select("tb_kontrak.*, dept.nama_subkon, dept.alamat_subkon, dept.npwp,tb_header.nomor_bc,tb_header.tgl_aju,tb_header.id as idheader");
+        $this->db->select("tb_kontrak.*, dept.nama_subkon, dept.alamat_subkon, dept.npwp,tb_header.nomor_bc,tb_header.tgl_aju,tb_header.id as idheader,tb_header.tgl_bc");
         $this->db->from('tb_kontrak');
         $this->db->join('dept', 'dept.dept_id = tb_kontrak.dept_id', 'left');
         $this->db->join('tb_header', 'tb_header.id_kontrak = tb_kontrak.id', 'left');
@@ -453,7 +453,7 @@ class Kontrak_model extends CI_Model
         $datakirim = $this->db->get_compiled_select();
 
         //Cek data Penerimaan
-        $header2 = $this->db->get_where('tb_header', ['exnomor_bc' => $header['nomor_bc']]);
+        $header2 = $this->db->get_where('tb_header', ['exnomor_bc' => $header['nomor_bc'],'extgl_bc' => $header['tgl_bc']]);
         if ($header2->num_rows() > 0) {
             $xheader2 = $header2->row_array();
         } else {
@@ -465,6 +465,7 @@ class Kontrak_model extends CI_Model
         $this->db->join('barang', 'barang.id = tb_detail.id_barang', 'left');
         $this->db->where('tb_header.exnomor_bc', $header['nomor_bc']);
         $this->db->where('tb_header.dept_id', $header['dept_tuju']);
+        $this->db->where('tb_header.extgl_bc', $header['tgl_bc']);
         // $this->db->where('tb_header.no_inv', 0);
         $this->db->where('tb_header.send_ceisa', 1);
 
@@ -503,12 +504,12 @@ class Kontrak_model extends CI_Model
         // $this->db->where('tb_header.no_inv', 0);
         return $this->db->get();
     }
-    public function getdatajaminkiriman($nobc)
+    public function getdatajaminkiriman($nobc,$tgl)
     {
         $this->db->select('id');
         $this->db->from('tb_header');
         $this->db->where('exnomor_bc', $nobc);
-        // $this->db->where('no_inv', 0);
+        $this->db->where('extgl_bc', $tgl);
         $has_id = $this->db->get();
 
         $array_in = [];
