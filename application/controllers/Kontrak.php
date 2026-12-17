@@ -189,7 +189,7 @@ class Kontrak extends CI_Controller
         $data['header'] = $this->kontrakmodel->getdata($id)->row_array();
         $data['transaksi'] = $this->kontrakmodel->gettransaksikontrak($id);
         $data['totaljaminan'] = $this->kontrakmodel->getdatajaminan($data['header']['idheader'])->row_array();
-        $data['terima'] = $this->kontrakmodel->getdatajaminkiriman($data['header']['nomor_bc']);
+        $data['terima'] = $this->kontrakmodel->getdatajaminkiriman($data['header']['nomor_bc'],$data['header']['tgl_bc']);
         $this->load->view('kontrak/viewdetail', $data);
     }
     private function groupData($data)

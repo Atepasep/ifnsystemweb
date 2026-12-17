@@ -1291,11 +1291,16 @@ class Helper_model extends CI_Model
     }
     public function getjumlahbcmasuk($nomorbc,$dept)
     {
+        $header = $this->db->get_where('tb_header',['nomor_bc' => $nomorbc,'dept_tuju' => $dept])->row_array();
+        
         $this->db->select('SUM(round(tb_detail.kgs,2)) AS tot_kgs');
         $this->db->from('tb_detail');
         $this->db->join('tb_header', 'tb_header.id = tb_detail.id_akb', 'left');
         $this->db->where('tb_header.exnomor_bc', $nomorbc);
         $this->db->where('tb_header.dept_id', $dept);
+        if(!empty($header)){
+            $this->db->where("tb_header.extgl_bc", $header['tgl_bc']);
+        }
         $this->db->where('tb_header.send_ceisa = 1 and trim(tb_header.exnomor_bc) != "" ');
         return $this->db->get();
     }
@@ -1428,6 +1433,7 @@ class Helper_model extends CI_Model
             $this->db->where('exnomor_bc',$header['nomor_bc']);
             $this->db->where('jns_bc',$jnsbc);
             $this->db->where('dept_id',$header['dept_tuju']);
+            $this->db->where('extgl_bc',$header['tgl_bc']);
             $this->db->where('tb_header.send_ceisa = 1 and trim(tb_header.exnomor_bc) != "" ');
             // $this->db->where('no_inv',0);
             $data = $this->db->get('tb_header');
