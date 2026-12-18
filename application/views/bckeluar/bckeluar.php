@@ -62,7 +62,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
             </div>
             <div class="col-sm-7 d-flex flex-row-reverse" style="text-align: right;">
               <a href="<?= base_url('bckeluar/cetakpdf'); ?>" target="_blank" class="btn btn-danger btn-sm font-bold" id="topdf"><i class="fa fa-file-excel-o"></i><span class="ml-1">Export PDF</span></a>
-              <a href="<?= base_url() . 'bckeluar/excel'; ?>" class="btn btn-success btn-sm font-bold mr-1" id="toexcel"><i class="fa fa-file-pdf-o"></i><span class="ml-1">Export Excel</span></a>
+              <a href="<?= base_url() . 'bckeluar/excel/'.$this->session->userdata('jnsbc'); ?>" class="btn btn-success btn-sm font-bold mr-1" id="toexcel"><i class="fa fa-file-pdf-o"></i><span class="ml-1">Export Excel</span></a>
             </div>
           </div>
           <div class="card card-active" style="clear:both;">
@@ -76,6 +76,9 @@ defined('BASEPATH') or exit('No direct script access allowed');
                 <div class="col-3 ">
                   <div class="text-blue font-bold mt-2 ">Jumlah IDR : <span id="jumlahidr" style="font-weight: normal;">Loading ..</span></div>
                   <div class="text-blue font-bold">Jumlah USD : <span id="jumlahusd" style="font-weight: normal;">Loading ..</span></div>
+                  <?php if($this->session->userdata('jnsbc')=='30' || $this->session->userdata('jnsbc')=='301' || $this->session->userdata('jnsbc')=='302'): ?>
+                  <div class="text-blue font-bold">Jumlah YEN : <span id="jumlahyen" style="font-weight: normal;">Loading ..</span></div>
+                  <?php endif; ?>
                 </div>
                 <div class="col-3 font-kecil">
 
@@ -116,6 +119,9 @@ defined('BASEPATH') or exit('No direct script access allowed');
                 <th class="text-left">Nomor/Tgl Respon</th>
                 <th class="text-left">Nilai IDR</th>
                 <th class="text-left">Nilai USD</th>
+                <?php $ary = ['23','30','301','302']; if(in_array($this->session->userdata('jnsbc'),$ary)): ?>
+                  <th class="text-left">Nilai YEN</th>
+                <?php endif; ?>
               </tr>
             </thead>
             <tbody class="table-tbody" id="body-table" style="font-size: 13px !important;">
@@ -124,6 +130,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
               $jmkgs = 0;
               $jmidr = 0;
               $jmusd = 0;
+              $jmyen = 0;
               $no = 0;
               if ($data != null) : foreach ($data->result_array() as $detail) {
 
@@ -200,12 +207,16 @@ defined('BASEPATH') or exit('No direct script access allowed');
                     <td class="text-left line-12"><?= $detail['nomor_sppb']; ?><br><?= $detail['tgl_sppb']; ?></td>
                     <td class="text-right font-kecil"><?= rupiah($kondisi_idr, 2); ?></td>
                     <td class="text-right font-kecil"><?= rupiah($jadinilai, 2); ?></td>
+                    <?php if(in_array($this->session->userdata('jnsbc'),$ary)): ?>
+                      <td class="text-right font-kecil"><?= rupiah($kondisi_idr/$kurs_yen, 2); ?></td>
+                    <?php endif; ?>
                   </tr>
               <?php $cntbrg++;
                   $jmpcs += $detail['pcs'];
                   $jmkgs += $detail['kgs'];
                   $jmidr += $kondisi_idr;
                   $jmusd += $jadinilai;
+                  $jmyen += $kondisi_idr/$kurs_yen;
                 }
               endif; ?>
             </tbody>
@@ -216,6 +227,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
         <div id="jumlahkg" class="hilang"><?= $jmkgs; ?></div>
         <div id="jumlahid" class="hilang"><?= $jmidr; ?></div>
         <div id="jumlahus" class="hilang"><?= $jmusd; ?></div>
+        <div id="jumlahyn" class="hilang"><?= $jmyen; ?></div>
         <div class="card card-active hilang" style="clear:both;">
           <div class="card-body p-2 font-kecil">
             <div class="row">

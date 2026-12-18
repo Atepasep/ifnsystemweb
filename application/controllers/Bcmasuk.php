@@ -104,6 +104,9 @@ class Bcmasuk extends CI_Controller
         $sheet->mergeCells('M6:M7')->setCellValue('M6', 'Kgs');
         $sheet->mergeCells('N6:N7')->setCellValue('N6', 'Nilai Barang (IDR)');
         $sheet->mergeCells('O6:O7')->setCellValue('O6', 'Nilai Barang (USD)');
+        if($this->session->userdata('jnsbc')=='23' || $this->session->userdata('jnsbc')=='231' || $this->session->userdata('jnsbc')=='232'):
+            $sheet->mergeCells('P6:P7')->setCellValue('P6', 'Nilai Barang (YEN)');
+        endif;
         $sheet->setCellValue('D7', 'Nomor');
         $sheet->setCellValue('E7', 'Tanggal');
         $sheet->setCellValue('F7', 'Nomor');
@@ -124,8 +127,14 @@ class Bcmasuk extends CI_Controller
         $sheet->getColumnDimension('M')->setWidth(10);
         $sheet->getColumnDimension('N')->setWidth(17);
         $sheet->getColumnDimension('O')->setWidth(17);
+        $sheet->getColumnDimension('P')->setWidth(17);
 
-        $sheet->getStyle('B6:O7')->applyFromArray([
+        $huruf = 'O';
+        if($this->session->userdata('jnsbc')=='23' || $this->session->userdata('jnsbc')=='231' || $this->session->userdata('jnsbc')=='232'):
+            $huruf = 'P';
+        endif;
+
+        $sheet->getStyle('B6:'.$huruf.'7')->applyFromArray([
             'font' => ['bold' => true],
             'alignment' => [
                 'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
@@ -248,12 +257,14 @@ class Bcmasuk extends CI_Controller
             $sheet->setCellValue('M' . $numrow, $data['kgs_total']);
             $sheet->setCellValue('N' . $numrow, $subtotal_idr);
             $sheet->setCellValue('O' . $numrow, $subtotal_usd);
+            if($this->session->userdata('jnsbc')=='23' || $this->session->userdata('jnsbc')=='231' || $this->session->userdata('jnsbc')=='232'):
+                $sheet->setCellValue('P' . $numrow, $subtotal_idr/$kurs_yen);
+            endif;
 
             $ceknomor_bc = $data['nomor_bc'];
             $numrow++;
-        }
-
-        $sheet->getStyle('B8:O' . ($numrow - 1))->applyFromArray([
+        } 
+        $sheet->getStyle('B8:' .$huruf.($numrow - 1))->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -264,7 +275,7 @@ class Bcmasuk extends CI_Controller
             ->getAlignment()
             ->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT)
             ->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-        $sheet->getStyle('L8:O' . ($numrow - 1))
+        $sheet->getStyle('L8:' .$huruf. ($numrow - 1))
             ->getAlignment()
             ->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)
             ->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);

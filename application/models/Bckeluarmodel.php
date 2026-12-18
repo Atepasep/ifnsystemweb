@@ -201,7 +201,28 @@ class bckeluarmodel extends CI_Model
 
 
         if ($this->session->userdata('jnsbc') != 'Y') {
-            $this->db->where("tb_header.jns_bc", $jnsbc);
+            // $this->db->where("tb_header.jns_bc", $jnsbc);
+            if($jnsbc=='301'){  
+                $this->db->where("jns_bc", 30);
+                $this->db->where("pjt", 0);
+            }else{
+                if($jnsbc=='302'){
+                $this->db->where("jns_bc", 30);
+                $this->db->where("pjt", 1);
+                }else{
+                    if($jnsbc=='411'){  
+                        $this->db->where("jns_bc", 41);
+                        $this->db->where("bc_makloon", 1);
+                    }else{
+                        if($jnsbc=='412'){
+                        $this->db->where("jns_bc", 41);
+                        $this->db->where("bc_makloon", 0);
+                        }else{
+                            $this->db->where("jns_bc", $jnsbc);
+                        }
+                    }
+                }
+            }
         } else {
             $this->db->where_in("tb_header.jns_bc", [25, 30, 261, 41]);
         }
