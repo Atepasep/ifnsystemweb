@@ -215,7 +215,7 @@ class Bckeluar extends CI_Controller
 
 
 
-    public function excel()
+    public function excel($bc='')
     {
         $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
@@ -236,14 +236,22 @@ class Bckeluar extends CI_Controller
         $sheet->mergeCells('I6:I7')->setCellValue('I6', 'Kode Barang');
         $sheet->mergeCells('J6:J7')->setCellValue('J6', 'Nama Barang');
         $sheet->mergeCells('K6:K7')->setCellValue('K6', 'Satuan');
-        $sheet->mergeCells('L6:L7')->setCellValue('L6', 'Jumlah');
+        if($bc=='25' || $bc=='41' || $bc=='411' || $bc=='412'){
+            $sheet->mergeCells('L6:L7')->setCellValue('L6', 'Jumlah (PCS)');
+        }else{
+            $sheet->mergeCells('L6:L7')->setCellValue('L6', 'Jumlah');
+        }
         $sheet->mergeCells('M6:M7')->setCellValue('M6', 'Kgs');
         $sheet->mergeCells('N6:N7')->setCellValue('N6', 'Nilai Barang (IDR)');
         if($this->session->userdata('jnsbc')=='25'){
+            $sheet->mergeCells('N6:N7')->setCellValue('N6', 'Harga Penyerahan (IDR)');
             $sheet->mergeCells('O6:O7')->setCellValue('O6', 'CIF Barang (USD)');
             $sheet->mergeCells('P6:P7')->setCellValue('P6', 'CIF Barang (IDR)');           
         }else{
             $sheet->mergeCells('O6:O7')->setCellValue('O6', 'Nilai Barang (USD)');
+        }
+        if($bc=='30' || $bc=='301' || $bc=='302'){
+            $sheet->mergeCells('P6:P7')->setCellValue('P6', 'Nilai Barang (YEN)');
         }
         $sheet->setCellValue('D7', 'Nomor');
         $sheet->setCellValue('E7', 'Tanggal');
@@ -268,7 +276,7 @@ class Bckeluar extends CI_Controller
         $sheet->getColumnDimension('O')->setWidth(12);
         $sheet->getColumnDimension('P')->setWidth(12);
 
-        $plu = $this->session->userdata('jnsbc')=='25' ? 'P7' : 'O7';
+        $plu = ($this->session->userdata('jnsbc')=='25' || $this->session->userdata('jnsbc')=='30') ? 'P7' : 'O7';
         $sheet->getStyle('B6:'.$plu)->applyFromArray([
             'font' => ['bold' => true],
             'alignment' => [
@@ -296,15 +304,17 @@ class Bckeluar extends CI_Controller
 
         foreach ($bckeluar->result_array() as $data) {
             $sku = trim($data['po']) == '' ? $data['kode'] : viewsku($data['po'], $data['item'], $data['dis']);
-            $nilaiqty = $data['pcs'] != 0 ? $data['pcs'] : ($data['kodesatuan'] == 'KGS' ? $data['kgs'] : $data['pcs']);
+            // $nilaiqty = $data['pcs'] != 0 ? $data['pcs'] : ($data['kodesatuan'] == 'KGS' ? $data['kgs'] : $data['pcs']);
+            $nilaiqty = $data['pcs'];
             
             if ($this->session->userdata('jnsbc') == '30' || $this->session->userdata('jnsbc') == '261') {
                 $spek = trim($data['po']) == '' ? $data['nama_barang'] : spekpo($data['po'], $data['item'], $data['dis']);
                 if($this->session->userdata('jnsbc') == '261'){
-                    $nilaiqty = $data['sumpcs'] != 0 ? $data['sumpcs'] : ($data['kodesatuan'] == 'KGS' ? $data['sumkgs'] : $data['sumpcs']);
+                    // $nilaiqty = $data['sumpcs'] != 0 ? $data['sumpcs'] : ($data['kodesatuan'] == 'KGS' ? $data['sumkgs'] : $data['sumpcs']);
+                    $nilaiqty = $data['pcs'];
                 }
             } else {
-                if ($this->session->userdata('jnsbc') == '25' || $this->session->userdata('jnsbc') == '41') {
+                if ($this->session->userdata('jnsbc') == '25' || $this->session->userdata('jnsbc') == '41' || $this->session->userdata('jnsbc') == '411' || $this->session->userdata('jnsbc') == '412') {
                     $spek = trim($data['po']) == '' ? $data['nama_barang'] : spekpo($data['po'], $data['item'], $data['dis']);
                 }
             }
@@ -351,7 +361,10 @@ class Bckeluar extends CI_Controller
             if(!empty($data['kurs_yen']) || $data['kurs_yen'] != 0){
                 $kurs_yen = $data['kurs_yen'];
             }
-            
+
+            $harga_idr = $data['harga'];
+            $harga_usd = $data['harga'] / $kurs_usd;
+
             if ($data['mtuang'] == 1) {
                 $harga_idr = $data['harga'];
                 $harga_usd = $data['harga'] / $kurs_usd;
@@ -408,6 +421,7 @@ class Bckeluar extends CI_Controller
                 $sheet->setCellValue('P' . $numrow, round($data['cifusd']*$kurs_usd, 2));
             }else if($data['jns_bc']==30){
                 $sheet->setCellValue('O' . $numrow, round($subtotal_usd, 2));
+                $sheet->setCellValue('P' . $numrow, round($subtotal_idr / $kurs_yen, 2));
             }else if($data['jns_bc']==261){
                 $sheet->setCellValue('O' . $numrow, round($subtotal_usd, 2));
                 // $sheet->setCellValue('O' . $numrow, round($data['harga'], 2));
@@ -418,7 +432,7 @@ class Bckeluar extends CI_Controller
             $ceknomor_bc = $data['nomor_bc'];
             $numrow++;
         }
-        $pli = $this->session->userdata('jnsbc')=='25' ? 'P' : 'O';
+        $pli = ($this->session->userdata('jnsbc')=='25' || $this->session->userdata('jnsbc')=='30')  ? 'P' : 'O';
         $sheet->getStyle('B8:' .$pli.($numrow - 1))->applyFromArray([
             'borders' => [
                 'allBorders' => [

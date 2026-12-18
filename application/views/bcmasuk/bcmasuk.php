@@ -70,6 +70,9 @@ defined('BASEPATH') or exit('No direct script access allowed');
                 <div class="col-3 font-kecil">
                   <div class="text-blue font-bold mt-2">Jumlah IDR : <span id="jumlahidr" style="font-weight: normal;">Loading ..</span></div>
                   <div class="text-blue font-bold">Jumlah USD : <span id="jumlahusd" style="font-weight: normal;">Loading ..</span></div>
+                  <?php if($this->session->userdata('jnsbc')=='23' || $this->session->userdata('jnsbc')=='231' || $this->session->userdata('jnsbc')=='232'): ?>
+                    <div class="text-blue font-bold">Jumlah YEN : <span id="jumlahyen" style="font-weight: normal;">Loading ..</span></div>
+                  <?php endif; ?>
                 </div>
                 <div class="col-3 ">
                 </div>
@@ -109,6 +112,9 @@ defined('BASEPATH') or exit('No direct script access allowed');
                 <th class="text-left">Nomor/Tgl SPPB</th>
                 <th class="text-left">Nilai IDR</th>
                 <th class="text-left">Nilai USD</th>
+                <?php if($this->session->userdata('jnsbc')=='23' || $this->session->userdata('jnsbc')=='231' || $this->session->userdata('jnsbc')=='232'): ?>
+                  <th class="text-left">Nilai YEN</th>
+                <?php endif; ?>
                 <th class="text-left">Ket</th>
               </tr>
             </thead>
@@ -118,6 +124,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
               $jmkgs = 0;
               $jmidr = 0;
               $jmusd = 0;
+              $jmyen = 0;
               if ($data != null) : foreach ($data->result_array() as $detail) {
                   if (!empty($detail['nama_supplier'])) {
                     $suppl = $detail['nama_supplier'];
@@ -172,6 +179,9 @@ defined('BASEPATH') or exit('No direct script access allowed');
                     <td class="text-left line-12"><?= $detail['nomor_sppb']; ?><br><?= $detail['tgl_sppb']; ?></td>
                     <td class="text-right font-kecil "><?= rupiah($pengali, 2); ?></td>
                     <td class="text-right font-kecil"><?= rupiah($xpengali, 2); ?></td>
+                    <?php if($this->session->userdata('jnsbc')=='23' || $this->session->userdata('jnsbc')=='231' || $this->session->userdata('jnsbc')=='232'): ?>
+                    <td class="text-right font-kecil "><?= rupiah($pengali/$kurs_yen, 2); ?></td>
+                    <?php endif; ?>
                     <td class="text-left" style="line-height: 14px;"><?= $exbcno ?></td>
                   </tr>
               <?php $cntbrg++;
@@ -179,6 +189,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
                   $jmkgs += $detail['kgs'];
                   $jmidr += $pengali;
                   $jmusd += $xpengali;
+                  $jmyen += $pengali/$kurs_yen;
                 }
               endif; ?>
             </tbody>
@@ -189,6 +200,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
         <div id="jumlahkg" class="hilang"><?= $jmkgs; ?></div>
         <div id="jumlahid" class="hilang"><?= $jmidr; ?></div>
         <div id="jumlahus" class="hilang"><?= $jmusd; ?></div>
+        <div id="jumlahyn" class="hilang"><?= $jmyen; ?></div>
         <div class="card card-active hilang" style="clear:both;">
           <div class="card-body p-2 font-kecil">
             <div class="row">

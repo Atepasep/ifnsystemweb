@@ -5,11 +5,13 @@ $(document).ready(function () {
 	var jmlkg = $("#jumlahkg").text();
 	var jmlidr = $("#jumlahid").text();
 	var jmlusd = $("#jumlahus").text();
+	var jmlyen = $("#jumlahyn").text();
 	$("#jumlahrekod").text(rupiah(jmlrek, ".", ",", 0));
 	$("#jumlahpcs").text(rupiah(jmlpc, ".", ",", 0));
 	$("#jumlahkgs").text(rupiah(jmlkg, ".", ",", 2));
 	$("#jumlahidr").text(rupiah(jmlidr, ".", ",", 2));
 	$("#jumlahusd").text(rupiah(jmlusd, ".", ",", 2));
+	$("#jumlahyen").text(rupiah(jmlyen, ".", ",", 2));
 });
 var butoncari = false;
 $("#buttoncaribcmasuk").click(function () {
